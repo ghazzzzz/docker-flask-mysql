@@ -2,15 +2,16 @@ version: '3.8'
 
 services:
   app:
-    image: ghazzzzz/my-springboot-app:latest
+    image: ghazzzzz/my-flask-app:latest
     depends_on:
       - db
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/mydatabase
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: example
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: example
+      DB_NAME: mydatabase
     ports:
-      - "8080:8080"
+      - "8080:8080"  # ⬅️ Adjust to match your app’s exposed port
     networks:
       - app-network
 
@@ -29,4 +30,3 @@ volumes:
 
 networks:
   app-network:
-
